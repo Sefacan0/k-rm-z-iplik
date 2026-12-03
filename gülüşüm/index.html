@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kaderin Kırmızı İpi | İ & S</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap');
+
+    :root {
+      --bg-1: #07050c;
+      --bg-2: #170a1e;
+      --red-thread: #ff2a55;
+      --red-glow: rgba(255, 42, 85, 0.65);
+      --gold-ink: #ffe6b8;
+      --skin-light: #f3cbb8;
+      --skin-shadow: #c7947e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 44%, var(--bg-2) 0%, var(--bg-1) 78%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #fff5f7;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 42, 85, 0.14), transparent 48%),
+        radial-gradient(circle at 20% 25%, rgba(255, 224, 178, 0.05), transparent 36%),
+        radial-gradient(circle at 80% 75%, rgba(255, 42, 85, 0.08), transparent 40%);
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 16px 22px;
+    }
+
+    .header {
+      text-align: center;
+      z-index: 10;
+      opacity: 0;
+      transform: translateY(-10px);
+      animation: fadeDown 1s ease 0.3s forwards;
+    }
+
+    .header h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.45rem, 5.5vw, 1.95rem);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: #ffe8ee;
+      text-shadow: 0 4px 20px rgba(255, 42, 85, 0.3);
+    }
+
+    .header p {
+      margin-top: 4px;
+      font-size: clamp(0.82rem, 3.4vw, 0.92rem);
+      color: rgba(255, 218, 228, 0.68);
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    svg#scene {
+      width: 100%;
+      height: 100%;
+      max-width: 420px;
+      max-height: 62dvh;
+      overflow: visible;
+    }
+
+    /* 1. Aşama: Ellerin Yaklaşıp Dokunması ve Sonra Uzaklaşması */
+    #hand-left {
+      animation: leftHandChoreography 4.6s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+    }
+
+    #hand-right {
+      animation: rightHandChoreography 4.6s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+    }
+
+    /* Başlangıçta uzakta (-55px), 1.4s'de ortada dokunur (+26px), 2.3s'de tutunur, 4.2s'de kalbe yer açmak için açılır (-42px) */
+    @keyframes leftHandChoreography {
+      0%   { transform: translateX(-65px); opacity: 0; }
+      12%  { opacity: 1; }
+      32%  { transform: translateX(27px); }
+      48%  { transform: translateX(27px); }
+      88%  { transform: translateX(-44px); }
+      100% { transform: translateX(-44px); }
+    }
+
+    @keyframes rightHandChoreography {
+      0%   { transform: translateX(65px); opacity: 0; }
+      12%  { opacity: 1; }
+      32%  { transform: translateX(-27px); }
+      48%  { transform: translateX(-27px); }
+      88%  { transform: translateX(44px); }
+      100% { transform: translateX(44px); }
+    }
+
+    /* Dokunma Anındaki Işık Parlaması */
+    #touch-spark {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkBurst 1.3s ease-out 1.42s forwards;
+    }
+
+    @keyframes sparkBurst {
+      0%   { opacity: 0; transform: scale(0.2); }
+      35%  { opacity: 1; transform: scale(1.35); }
+      100% { opacity: 0; transform: scale(2.1); }
+    }
+
+    /* Yüzük Parmağındaki Kırmızı Düğümler */
+    .ring-knot {
+      opacity: 0;
+      animation: knotAppear 0.5s ease 1.55s forwards;
+    }
+
+    @keyframes knotAppear {
+      to { opacity: 1; }
+    }
+
+    /* İp ve Kalp Çizimi */
+    #thread-main {
+      filter: drop-shadow(0 0 8px var(--red-glow));
+    }
+
+    /* 4. Aşama: Dolma Kalemle İ ve S Yazımı */
+    .ink-letter {
+      fill: none;
+      stroke: var(--gold-ink);
+      stroke-width: 3.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 8px rgba(255, 224, 150, 0.7));
+    }
+
+    #letter-i-body {
+      stroke-dasharray: 85;
+      stroke-dashoffset: 85;
+      animation: writeStroke 0.85s cubic-bezier(0.35, 0, 0.25, 1) 4.35s forwards;
+    }
+
+    #letter-i-dot {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dotPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 5.15s forwards;
+    }
+
+    #letter-s-body {
+      stroke-dasharray: 145;
+      stroke-dashoffset: 145;
+      animation: writeStroke 1.15s cubic-bezier(0.35, 0, 0.25, 1) 5.35s forwards;
+    }
+
+    /* Dolma kalem ucu parıltısı */
+    #nib-glow {
+      opacity: 0;
+      filter: drop-shadow(0 0 6px #fff3c4);
+    }
+
+    @keyframes writeStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes dotPop {
+      0%   { opacity: 0; transform: scale(0); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Kalp Tamamlandıktan Sonra Hafif Nabız Atışı */
+    #heart-beat-group {
+      transform-box: fill-box;
+      transform-origin: 210px 235px;
+      animation: gentleHeartbeat 2.4s ease-in-out 6.4s infinite;
+    }
+
+    @keyframes gentleHeartbeat {
+      0%, 100% { transform: scale(1); }
+      14%      { transform: scale(1.045); }
+      28%      { transform: scale(1); }
+      42%      { transform: scale(1.03); }
+      56%      { transform: scale(1); }
+    }
+
+    @keyframes fadeDown {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .footer {
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 10;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 1s ease 6.1s forwards;
+    }
+
+    .quote-box {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 210, 222, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 13px 16px;
+      text-align: center;
+    }
+
+    .quote-box p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.02rem, 4.1vw, 1.15rem);
+      line-height: 1.45;
+      color: #fff2f5;
+    }
+
+    .replay-btn {
+      background: rgba(255, 42, 85, 0.16);
+      border: 1px solid rgba(255, 82, 118, 0.35);
+      color: #ffc2d0;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .replay-btn:active {
+      transform: scale(0.95);
+      background: rgba(255, 42, 85, 0.28);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient"></div>
+
+  <main class="app" id="app">
+    <header class="header">
+      <h1>Kaderin Kırmızı İpi</h1>
+      <p>Mesafe ne kadar uzak olursa olsun, ucu hep sende.</p>
+    </header>
+
+    <div class="stage">
+      <svg id="scene" viewBox="0 0 420 460" role="img" aria-label="Kırmızı iplik ile bağlanan iki el ve kalp içinde İ ve S harfleri">
+        <defs>
+          <linearGradient id="handGradL" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#9e6d5a" />
+            <stop offset="55%" stop-color="#dfa992" />
+            <stop offset="100%" stop-color="#f7d3c1" />
+          </linearGradient>
+          <linearGradient id="handGradR" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#9e6d5a" />
+            <stop offset="55%" stop-color="#dfa992" />
+            <stop offset="100%" stop-color="#f7d3c1" />
+          </linearGradient>
+          <radialGradient id="sparkGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="40%" stop-color="#ff5c82" />
+            <stop offset="100%" stop-color="rgba(255,42,85,0)" />
+          </radialGradient>
+        </defs>
+
+        <!-- Dokunma Anı Parlaması -->
+        <circle id="touch-spark" cx="210" cy="236" r="36" fill="url(#sparkGrad)" />
+
+        <!-- SOL EL (Yüzük parmağı ucu yerel koordinatta x=182, y=236) -->
+        <g id="hand-left">
+          <!-- Bilek ve Avuç -->
+          <path d="M -30,264 L 78,246 Q 108,240 126,220 L 146,204 Q 154,198 158,205 Q 162,212 152,222 L 136,236
+                   L 176,224 Q 184,222 185,229 Q 186,235 177,238 L 142,248
+                   L 182,236 Q 190,235 190,242 Q 190,248 181,250 L 142,258
+                   L 174,254 Q 181,254 181,260 Q 180,266 172,267 L 138,270
+                   L 160,271 Q 166,272 165,277 Q 164,282 156,282 L 112,282 Q 86,282 64,290 L -30,308 Z"
+                fill="url(#handGradL)" />
+          <!-- Yüzük Parmağı Üzerindeki Kırmızı İp Halkası -->
+          <path class="ring-knot" d="M 164,240 Q 167,246 165,252" fill="none" stroke="#ff2a55" stroke-width="3.2" stroke-linecap="round" />
+        </g>
+
+        <!-- SAĞ EL (Yüzük parmağı ucu yerel koordinatta x=238, y=236) -->
+        <g id="hand-right">
+          <path d="M 450,264 L 342,246 Q 312,240 294,220 L 274,204 Q 266,198 262,205 Q 258,212 268,222 L 284,236
+                   L 244,224 Q 236,222 235,229 Q 234,235 243,238 L 278,248
+                   L 238,236 Q 230,235 230,242 Q 230,248 239,250 L 278,258
+                   L 246,254 Q 239,254 239,260 Q 240,266 248,267 L 282,270
+                   L 260,271 Q 254,272 255,277 Q 256,282 264,282 L 308,282 Q 334,282 356,290 L 450,308 Z"
+                fill="url(#handGradR)" />
+          <!-- Yüzük Parmağı Üzerindeki Kırmızı İp Halkası -->
+          <path class="ring-knot" d="M 256,240 Q 253,246 255,252" fill="none" stroke="#ff2a55" stroke-width="3.2" stroke-linecap="round" />
+        </g>
+
+        <!-- KIRMIZI İP, KALP VE İÇİNE YAZILAN İ & S HARFLERİ -->
+        <g id="heart-beat-group">
+          <!-- Ellerin yüzük parmaklarını kalbe bağlayan yan ipler + merkez kalp -->
+          <path id="thread-left-link" d="" fill="none" stroke="#ff2a55" stroke-width="2.4" stroke-linecap="round" opacity="0" />
+          <path id="thread-right-link" d="" fill="none" stroke="#ff2a55" stroke-width="2.4" stroke-linecap="round" opacity="0" />
+          <path id="thread-main" d="" fill="none" stroke="#ff2a55" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
+
+          <!-- Kalbin Sol Yarısı: Dolma kalemle 'İ' harfi -->
+          <g id="letters-group">
+            <!-- İ gövdesi -->
+            <path id="letter-i-body" class="ink-letter"
+                  d="M 176,204 C 181,201 186,201 188,204 C 185,222 181,242 179,258 C 178,263 183,264 189,259" />
+            <!-- İ noktası -->
+            <circle id="letter-i-dot" cx="189" cy="191" r="2.4" fill="#ffe6b8" />
+
+            <!-- Kalbin Sağ Yarısı: Dolma kalemle 'S' harfi -->
+            <path id="letter-s-body" class="ink-letter"
+                  d="M 248,205 C 244,198 232,198 228,206 C 224,215 234,222 242,229 C 250,236 250,251 239,258 C 230,263 221,259 221,252" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <footer class="footer">
+      <div class="quote-box">
+        <p>“Görünmez bir kırmızı ip, kaderinde birbirine yazılmış iki kalbi zaman ve mesafe tanımadan birbirine bağlar.”</p>
+      </div>
+      <button class="replay-btn" id="replay-btn" type="button">↻ Hikâyeyi Tekrar İzle</button>
+    </footer>
+  </main>
+
+  <script>
+    const threadMain = document.getElementById('thread-main');
+    const threadLeftLink = document.getElementById('thread-left-link');
+    const threadRightLink = document.getElementById('thread-right-link');
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    // Kalp kontrol noktaları (merkez x=210, y=230 civarı)
+    // p = 0 iken düz/hafif sarkık ip; p = 1 iken tam kalp formu
+    function buildHeartPath(p) {
+      const cx = 210;
+
+      // Sol ve sağ uçların parmaklardan kalp yanlarına açılması
+      const leftX  = lerp(192, 138, p);
+      const rightX = lerp(228, 282, p);
+      const sideY  = lerp(245, 224, p);
+
+      // Üst çukur (kalbin tepe ortası)
+      const dipY   = lerp(246, 188, p);
+
+      // Alt sivri uç
+      const tipY   = lerp(248, 304, p);
+
+      // Üst kavis kontrol noktaları
+      const topCtrlY   = lerp(244, 146, p);
+      const innerCtrlX = lerp(6, 26, p);
+      const outerCtrlX = lerp(12, 74, p);
+
+      // Alt kavis kontrol noktaları
+      const lowCtrlY   = lerp(248, 268, p);
+      const lowCtrlX   = lerp(10, 62, p);
+
+      return [
+        `M ${cx},${dipY.toFixed(1)}`,
+        `C ${(cx - innerCtrlX).toFixed(1)},${topCtrlY.toFixed(1)} ${(cx - outerCtrlX).toFixed(1)},${topCtrlY.toFixed(1)} ${leftX.toFixed(1)},${sideY.toFixed(1)}`,
+        `C ${leftX.toFixed(1)},${lowCtrlY.toFixed(1)} ${(cx - lowCtrlX * 0.45).toFixed(1)},${(tipY - 12 * p).toFixed(1)} ${cx},${tipY.toFixed(1)}`,
+        `C ${(cx + lowCtrlX * 0.45).toFixed(1)},${(tipY - 12 * p).toFixed(1)} ${rightX.toFixed(1)},${lowCtrlY.toFixed(1)} ${rightX.toFixed(1)},${sideY.toFixed(1)}`,
+        `C ${(cx + outerCtrlX).toFixed(1)},${topCtrlY.toFixed(1)} ${(cx + innerCtrlX).toFixed(1)},${topCtrlY.toFixed(1)} ${cx},${dipY.toFixed(1)}`,
+        'Z'
+      ].join(' ');
+    }
+
+    let animStart = null;
+
+    function runThreadAnimation(now) {
+      if (!animStart) animStart = now;
+      const elapsed = (now - animStart) / 1000;
+
+      // 1.50s: Eller dokunup ip bağlandığı an ip görünür
+      if (elapsed >= 1.5) {
+        threadMain.setAttribute('opacity', '1');
+      }
+
+      // 2.20s - 4.10s arası: Eller uzaklaşırken ip kalp formuna dönüşür
+      let morphP = 0;
+      if (elapsed > 2.2) {
+        morphP = easeInOutCubic(Math.min((elapsed - 2.2) / 1.9, 1));
+      }
+
+      threadMain.setAttribute('d', buildHeartPath(morphP));
+
+      // Eller uzaklaşırken yüzük parmaklarından kalbin iki yanına uzanan ince kırmızı bağ ipleri
+      if (morphP > 0.05) {
+        const linkOpacity = Math.min((morphP - 0.05) * 1.4, 0.85);
+        // Sol el yüzük parmağı (yerel 165,246 + translateX(-44 * morphP) -> ~121,246)
+        const handLX = lerp(192, 121, morphP);
+        const handRX = lerp(228, 299, morphP);
+        const heartLX = lerp(192, 138, morphP);
+        const heartRX = lerp(228, 282, morphP);
+        const heartSideY = lerp(245, 224, morphP);
+
+        threadLeftLink.setAttribute('opacity', linkOpacity.toFixed(2));
+        threadLeftLink.setAttribute('d', `M ${handLX.toFixed(1)},246 Q ${((handLX + heartLX) / 2).toFixed(1)},242 ${heartLX.toFixed(1)},${heartSideY.toFixed(1)}`);
+
+        threadRightLink.setAttribute('opacity', linkOpacity.toFixed(2));
+        threadRightLink.setAttribute('d', `M ${handRX.toFixed(1)},246 Q ${((handRX + heartRX) / 2).toFixed(1)},242 ${heartRX.toFixed(1)},${heartSideY.toFixed(1)}`);
+      }
+
+      if (elapsed < 4.5) {
+        requestAnimationFrame(runThreadAnimation);
+      }
+    }
+
+    requestAnimationFrame(runThreadAnimation);
+
+    document.getElementById('replay-btn').addEventListener('click', () => {
+      const app = document.getElementById('app');
+      const clone = app.cloneNode(true);
+      app.parentNode.replaceChild(clone, app);
+
+      // Yeni kopya üzerinde JS animasyonunu baştan başlat
+      const newMain = document.getElementById('thread-main');
+      const newLeft = document.getElementById('thread-left-link');
+      const newRight = document.getElementById('thread-right-link');
+      let start2 = null;
+
+      function rerun(now) {
+        if (!start2) start2 = now;
+        const elapsed = (now - start2) / 1000;
+        if (elapsed >= 1.5) newMain.setAttribute('opacity', '1');
+        let morphP = elapsed > 2.2 ? easeInOutCubic(Math.min((elapsed - 2.2) / 1.9, 1)) : 0;
+        newMain.setAttribute('d', buildHeartPath(morphP));
+        if (morphP > 0.05) {
+          const op = Math.min((morphP - 0.05) * 1.4, 0.85);
+          const hLX = lerp(192, 121, morphP), hRX = lerp(228, 299, morphP);
+          const cLX = lerp(192, 138, morphP), cRX = lerp(228, 282, morphP);
+          const cY = lerp(245, 224, morphP);
+          newLeft.setAttribute('opacity', op.toFixed(2));
+          newLeft.setAttribute('d', `M ${hLX.toFixed(1)},246 Q ${((hLX + cLX) / 2).toFixed(1)},242 ${cLX.toFixed(1)},${cY.toFixed(1)}`);
+          newRight.setAttribute('opacity', op.toFixed(2));
+          newRight.setAttribute('d', `M ${hRX.toFixed(1)},246 Q ${((hRX + cRX) / 2).toFixed(1)},242 ${cRX.toFixed(1)},${cY.toFixed(1)}`);
+        }
+        if (elapsed < 4.5) requestAnimationFrame(rerun);
+      }
+      requestAnimationFrame(rerun);
+      document.getElementById('replay-btn').addEventListener('click', () => location.reload());
+    });
+  </script>
+</body>
+</html>
